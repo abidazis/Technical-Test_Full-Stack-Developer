@@ -12,7 +12,7 @@ class TaskController extends Controller
     public function index()
     {
         // Ambil task beserta relasi user pembuatnya
-        $tasks = Task::with('creator')->latest()->get();
+        $tasks = Task::with(['creator', 'attachments'])->latest()->get();
         return Inertia::render('Tasks/Index', [
             'tasks' => $tasks
         ]);
